@@ -324,6 +324,9 @@ function openDay(day) {
     modalImages.classList.toggle("single-image", item.images.length === 1);
 
     item.images.forEach((filename) => {
+        const frame = document.createElement("figure");
+        frame.className = "polaroid-frame";
+
         const image = document.createElement("img");
 
         image.src = `${IMAGE_FOLDER}/${filename}`;
@@ -332,11 +335,12 @@ function openDay(day) {
 
         image.addEventListener("error", () => {
             image.alt = `No se ha podido cargar ${filename}`;
-            image.style.display = "none";
+            frame.style.display = "none";
             console.error(`No se encuentra la imagen: ${IMAGE_FOLDER}/${filename}`);
         });
 
-        modalImages.appendChild(image);
+        frame.appendChild(image);
+        modalImages.appendChild(frame);
     });
 
     modal.classList.add("visible");
