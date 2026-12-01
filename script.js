@@ -171,7 +171,7 @@ const calendarDays = [
         day: 23,
         images: ["foto23.jpeg"],
         title: "Feliz Navidad ♡",
-        comment: "Y llegamos al final. Espero que hayais disfrutado de cada recuerdo y que este pequeño calendario os haya sacado unas cuantas sonrisas. Gracias por todos los momentos compartidos. ¡Feliz Navidad! "
+        comment: "Y casi casi llegamos al final. Espero que hayais disfrutado de cada recuerdo y que este pequeño calendario os haya sacado unas cuantas sonrisas. Gracias por todos los momentos compartidos, nos vemos mañana con el último dia. "
     },
     {
         day: 24,
@@ -508,7 +508,7 @@ function renderWordSearch() {
 }
 
 function renderLetter() {
-    modalActivity.innerHTML = `<section class="activity-card letter-card"><label for="letter-placeholder">Carta del día 24</label><textarea id="letter-placeholder" rows="8" placeholder="Escribe aquí la carta de Navidad. Este espacio queda preparado para editarlo."></textarea></section>`;
+    modalActivity.innerHTML = `<section class="activity-card letter-card"><article class="letter-copy"><p>Quiero empezar deseándoos una Feliz Navidad, mis chicas. Espero que os haya gustado este calendario, que he hecho con mucho cariño. Me gustaría deciros todas vuestras virtudes, pero no me cabrían en una simple carta. Sois mujeres capaces de todo si os lo proponéis y, sinceramente, os admiro.</p><p>Hay mil cosas que destacan en vosotras, pero lo que más me gusta de Vane es que, aunque al principio pueda parecer más tímida o no tan cercana, cuando la conoces como yo descubres que es muy cariñosa. Siempre encuentra un momento para darte un abrazo inesperado o tener un pequeño gesto que te alegra el día. De Saro, lo que más me gusta es su forma tan bonita de demostrar cariño a los demás. Lo hace con pequeños gestos y detalles que muestran que le importas.</p><p>Seguid así, como sois, porque, aunque no os lo diga mucho o a veces no lo demuestre, valoro cada pequeño gesto y cada detalle. Agradezco todos los días cómo sois. Sé que me ha quedado una carta muy cursi, pero ¡aprovechad, que esto no pasa siempre!</p></article></section>`;
 }
 
 function openDay(day) {

@@ -508,7 +508,9 @@ footer span {
 .wordsearch-cell.found { background: #78a981; color: white; border-color: #78a981; }
 .wordsearch-help { min-height: 1.5em; margin: 8px 0 0 !important; }
 .letter-card { text-align: left; }
-.letter-card textarea { resize: vertical; line-height: 1.7; }
+.letter-card h3 { margin: 0 0 14px; color: var(--green-dark); font-family: "Playfair Display", serif; font-size: 1.4rem; }
+.letter-card .letter-copy p { margin: 0 0 16px; color: var(--text); line-height: 1.85; }
+.letter-card .letter-copy p:last-child { margin-bottom: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* RESPONSIVE: MÓVILES */
