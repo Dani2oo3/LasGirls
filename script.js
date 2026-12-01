@@ -40,9 +40,10 @@ const calendarDays = [
     },
     {
         day: 2,
-        images: ["foto2s.jpeg", "foto2v.jpeg"],
-        title: "Dos versiones de un recuerdo",
-        comment: "Hoy tocan no una 1 ni 2 si no 2 fotos que locura."
+        images: [],
+        title: "¿Quién conoce más a Daniti?",
+        comment: "",
+        activity: "quiz"
     },
     {
         day: 3,
@@ -106,9 +107,10 @@ const calendarDays = [
     },
     {
         day: 13,
-        images: ["foto13.jpeg"],
-        title: "Un poquito de nostalgia",
-        comment: "La foto donde peor salimos, sí,  pero la que más nos representa también."
+        images: [],
+        title: "Wordle del día",
+        comment: "",
+        activity: "wordle"
     },
     {
         day: 14,
@@ -148,33 +150,35 @@ const calendarDays = [
     },
     {
         day: 20,
-        images: ["foto20.jpeg"],
-        title: "Casi llega la Navidad",
-        comment: "Como no, si dejo el móvil un segundo tengo fotos nuevas, es la costumbre que más me gusta."
+        images: [],
+        title: "Sopa de letras",
+        comment: "",
+        activity: "wordsearch"
     },
     {
         day: 21,
-        images: ["foto21.jpeg"],
-        title: "Mi cumpleee",
-        comment: "No he puesto esta por lo que pensais pero es mi primera celebración de cumple con vosotras."
-    },
-    {
-        day: 22,
-        images: ["foto22s.jpeg", "foto22v.jpeg"],
+        images: ["foto21s.jpeg", "foto21v.jpeg"],
         title: "Dos fotos para un gran recuerdo",
         comment: "Hoy el es último dia con 2 fotos, por eso puse mis favoritas, con Sara en Sevilla y con Vane haciendo el gilipollas una vez más."
     },
     {
-        day: 23,
-        images: ["foto23.jpeg"],
+        day: 22,
+        images: ["foto22.jpeg"],
         title: "Ya casi estamos",
         comment: "Junto la foto del primer día, es una de mis favoritas, pero mañana vereis mi nueva foto favorita."
     },
     {
-        day: 24,
-        images: ["foto24.jpeg"],
+        day: 23,
+        images: ["foto23.jpeg"],
         title: "Feliz Navidad ♡",
         comment: "Y llegamos al final. Espero que hayais disfrutado de cada recuerdo y que este pequeño calendario os haya sacado unas cuantas sonrisas. Gracias por todos los momentos compartidos. ¡Feliz Navidad! "
+    },
+    {
+        day: 24,
+        images: [],
+        title: "Una carta para vosotras",
+        comment: "",
+        activity: "letter"
     }
 ];
 
@@ -193,6 +197,7 @@ const modalDay = document.getElementById("modal-day");
 const modalTitle = document.getElementById("modal-title");
 const modalImages = document.getElementById("modal-images");
 const modalComment = document.getElementById("modal-comment");
+const modalActivity = document.getElementById("modal-activity");
 
 const previewButton = document.getElementById("preview-button");
 const previewStatus = document.getElementById("preview-status");
@@ -311,6 +316,201 @@ function updateCalendarMessage() {
 // ABRIR UN RECUERDO
 // --------------------------------------------------
 
+const easyQuestions = [
+    ["¿Qué prefiero: series o películas?", "Series", "Películas", "Series"],
+    ["¿Qué me gusta más: rubia o morena?", "Morena", "Rubia", "Rubia"],
+    ["¿Qué prefiero: playa o piscina?", "Piscina", "Playa", "Playa"],
+    ["¿Qué prefiero: vino o cerveza?", "Vino", "Cerveza", "Vino"],
+    ["¿Qué prefiero jugar: pádel o tenis?", "Tenis", "Pádel", "Pádel"]
+];
+const hardQuestions = [
+    "¿Cuál es mi serie favorita?", "¿Cuál es mi saga de películas favorita?",
+    "¿Cuál es mi superhéroe favorito?", "¿Cuál es mi comida favorita?",
+    "¿Qué prefiero: culos, tetas o personalidad?"
+];
+const hardAnswers = ["onepiece", "starwars", "spiderman", "sushi", "culos"];
+const hardBonus = "culosmejorquetetasperofototetasmejorquefotoculos";
+const wordSearchWords = ["veoveo", "ifeelyoubro", "ingenieras", "lasgirls", "saromola", "vane", "daniti"];
+
+function renderQuiz() {
+    modalActivity.innerHTML = `
+      <form id="quiz-form" class="activity-card">
+        <fieldset class="difficulty-picker"><legend>Elige la dificultad</legend>
+          <label><input type="radio" name="difficulty" value="Fácil" required> Fácil</label>
+          <label><input type="radio" name="difficulty" value="Difícil"> Difícil</label>
+        </fieldset>
+        <div id="quiz-questions"></div>
+        <button class="activity-button" type="submit">Enviar respuestas</button>
+        <p id="quiz-status" class="activity-status" role="status" aria-live="polite"></p>
+      </form>`;
+    const form = document.getElementById("quiz-form");
+    const fields = document.getElementById("quiz-questions");
+    const submit = form.querySelector('[type="submit"]');
+    const radios = form.querySelectorAll('[name="difficulty"]');
+    radios.forEach((radio) => radio.addEventListener("change", () => {
+        const hard = radio.value === "Difícil";
+        submit.textContent = hard ? "Ver resultados" : "Enviar respuestas";
+        fields.innerHTML = (hard ? hardQuestions : easyQuestions.map(q => q[0])).map((question, i) => hard
+            ? `<label class="question-field">${question}<input name="answer${i + 1}" type="text" maxlength="250" required></label>`
+            : `<fieldset class="question-field"><legend>${question}</legend>${easyQuestions[i].slice(1, 3).map(option => `<label class="quiz-option"><input type="radio" name="answer${i + 1}" value="${option}" required> ${option}</label>`).join("")}</fieldset>`).join("");
+        if (!hard) fields.querySelectorAll('input[type="radio"]').forEach(input => input.addEventListener("change", () => {
+            fields.querySelectorAll(".quiz-option").forEach(option => option.classList.remove("correct-answer", "incorrect-answer"));
+            const status = document.getElementById("quiz-status");
+            status.textContent = "";
+            status.className = "activity-status";
+        }));
+        else fields.querySelectorAll('input[type="text"]').forEach(input => input.addEventListener("input", () => {
+            input.closest(".question-field").classList.remove("answer-correct", "answer-incorrect");
+            input.closest(".question-field").querySelector(".answer-feedback")?.remove();
+            const status = document.getElementById("quiz-status");
+            status.textContent = "";
+            status.className = "activity-status";
+        }));
+    }));
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const status = document.getElementById("quiz-status");
+        const values = new FormData(form);
+        const difficulty = values.get("difficulty");
+        if (difficulty === "Fácil") {
+            let correctCount = 0;
+            easyQuestions.forEach((question, i) => {
+                const selected = values.get(`answer${i + 1}`);
+                const correct = selected === question[3];
+                if (correct) correctCount++;
+                const options = fields.querySelectorAll(`input[name="answer${i + 1}"]`);
+                options.forEach(input => {
+                    const label = input.closest(".quiz-option");
+                    if (input.value === question[3]) label.classList.add("correct-answer");
+                    if (input.checked && !correct) label.classList.add("incorrect-answer");
+                });
+            });
+            status.className = `activity-status ${correctCount === easyQuestions.length ? "success" : ""}`;
+            status.textContent = `${correctCount} de 5 respuestas correctas.`;
+            return;
+        }
+        const normalized = hardQuestions.map((_, i) => String(values.get(`answer${i + 1}`) || "").toLocaleLowerCase("es").replace(/\s+/g, ""));
+        const bonus = normalized[4] === hardBonus;
+        let correctCount = 0;
+        normalized.forEach((answer, i) => {
+            const correct = answer === hardAnswers[i] || (i === 4 && bonus);
+            if (correct) correctCount++;
+            const field = fields.children[i];
+            field.classList.remove("answer-correct", "answer-incorrect");
+            field.querySelector(".answer-feedback")?.remove();
+            field.classList.add(correct ? "answer-correct" : "answer-incorrect");
+            if (!correct) {
+                const feedback = document.createElement("span");
+                feedback.className = "answer-feedback";
+                feedback.textContent = `Respuesta correcta: ${hardAnswers[i] === "onepiece" ? "One Piece" : hardAnswers[i] === "starwars" ? "Star Wars" : hardAnswers[i] === "spiderman" ? "Spiderman" : hardAnswers[i] === "sushi" ? "Sushi" : "Culos"}`;
+                field.appendChild(feedback);
+            }
+        });
+        status.className = `activity-status ${correctCount === 5 ? "success" : ""}`;
+        status.textContent = bonus
+            ? `${correctCount}/5 + Bonus. ¡Tú sí que me conoces bien! ♡`
+            : `${correctCount}/5 respuestas correctas.`;
+    });
+}
+
+function renderWordle() {
+    const target = "broskita";
+    const guesses = [];
+    modalActivity.innerHTML = `<section class="activity-card wordle-card"><p>Descubre la palabra de 8 letras. Tienes 6 intentos.</p><div id="wordle-board" class="wordle-board" aria-live="polite"></div><form id="wordle-form" class="wordle-entry"><label class="sr-only" for="wordle-input">Tu palabra de ocho letras</label><input id="wordle-input" type="text" maxlength="8" minlength="8" autocomplete="off" autocapitalize="none" aria-label="Escribe una palabra de ocho letras" placeholder="8 letras" required><button class="activity-button" type="submit">Probar</button></form><p id="wordle-status" class="activity-status" role="status"></p></section>`;
+    const board = document.getElementById("wordle-board");
+    const form = document.getElementById("wordle-form");
+    const input = document.getElementById("wordle-input");
+    const status = document.getElementById("wordle-status");
+    const paint = () => { board.innerHTML = guesses.map(guess => {
+        const remaining = [...target];
+        const marks = Array(8).fill("gray");
+        [...guess].forEach((letter, i) => { if (letter === target[i]) { marks[i] = "green"; remaining[i] = null; } });
+        [...guess].forEach((letter, i) => { if (marks[i] !== "green") { const index = remaining.indexOf(letter); if (index >= 0) { marks[i] = "yellow"; remaining[index] = null; } } });
+        return `<div class="wordle-row">${[...guess].map((letter, i) => `<span class="wordle-tile ${marks[i]}">${letter}</span>`).join("")}</div>`;
+    }).join("") + Array.from({ length: 6 - guesses.length }, () => `<div class="wordle-row">${"<span class=\"wordle-tile\"></span>".repeat(8)}</div>`).join(""); };
+    paint();
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        const guess = input.value.trim().toLocaleLowerCase("es");
+        if ([...guess].length !== 8) { status.textContent = "Escribe exactamente 8 letras."; status.className = "activity-status error"; return; }
+        guesses.push(guess); paint(); input.value = "";
+        if (guess === target) { status.textContent = "¡Lo has adivinado! ♡"; status.className = "activity-status success"; input.disabled = true; form.querySelector("button").disabled = true; }
+        else if (guesses.length === 6) { status.textContent = "Se acabaron los intentos. La palabra era broskita."; status.className = "activity-status error"; input.disabled = true; form.querySelector("button").disabled = true; }
+        else { status.textContent = `Intento ${guesses.length} de 6`; status.className = "activity-status"; input.focus(); }
+    });
+}
+
+function makeWordSearch() {
+    const size = 12;
+    const grid = Array.from({ length: size }, () => Array(size).fill(""));
+    const placements = [];
+    for (const word of wordSearchWords) {
+        let placed = false;
+        for (let attempt = 0; attempt < 300 && !placed; attempt++) {
+            const dr = [-1, 0, 1][Math.floor(Math.random() * 3)];
+            const dc = [-1, 0, 1][Math.floor(Math.random() * 3)];
+            if (!dr && !dc) continue;
+            const r = Math.floor(Math.random() * size), c = Math.floor(Math.random() * size);
+            const endR = r + dr * (word.length - 1), endC = c + dc * (word.length - 1);
+            if (endR < 0 || endR >= size || endC < 0 || endC >= size) continue;
+            if ([...word].every((letter, i) => !grid[r + dr * i][c + dc * i] || grid[r + dr * i][c + dc * i] === letter)) {
+                [...word].forEach((letter, i) => { grid[r + dr * i][c + dc * i] = letter; });
+                placements.push({ word, cells: [...word].map((_, i) => `${r + dr * i}-${c + dc * i}`) }); placed = true;
+            }
+        }
+    }
+    for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!grid[r][c]) grid[r][c] = "abcdefghijklmnopqrstuvwxyz"[Math.floor(Math.random() * 26)];
+    return { grid, placements };
+}
+
+function renderWordSearch() {
+    const { grid, placements } = makeWordSearch();
+    const found = new Set();
+    let start = null, selected = [];
+    modalActivity.innerHTML = `<section class="activity-card wordsearch-card"><p>Mantén pulsado y arrastra en línea recta para seleccionar las palabras.</p><div id="wordsearch-grid" class="wordsearch-grid" role="grid" aria-label="Sopa de letras"></div><button id="wordsearch-help" class="activity-button secondary" type="button">Ver palabras que faltan</button><p id="wordsearch-help-text" class="wordsearch-help" aria-live="polite"></p><p id="wordsearch-status" class="activity-status success" role="status"></p></section>`;
+    const board = document.getElementById("wordsearch-grid");
+    const cellById = id => board.querySelector(`[data-cell="${id}"]`);
+    grid.forEach((row, r) => row.forEach((letter, c) => {
+        const cell = document.createElement("button"); cell.type = "button"; cell.className = "wordsearch-cell"; cell.textContent = letter;
+        cell.dataset.cell = `${r}-${c}`; cell.setAttribute("role", "gridcell");
+        cell.addEventListener("pointerdown", event => { event.preventDefault(); start = [r, c]; selected = [cell.dataset.cell]; cell.setPointerCapture?.(event.pointerId); updateSelection(); });
+        board.appendChild(cell);
+    }));
+    function updateSelection() {
+        board.querySelectorAll(".wordsearch-cell").forEach(cell => cell.classList.toggle("selected", selected.includes(cell.dataset.cell) && !cell.classList.contains("found")));
+    }
+    board.addEventListener("pointermove", event => {
+        if (!start) return;
+        const cell = document.elementFromPoint(event.clientX, event.clientY)?.closest(".wordsearch-cell");
+        if (!cell) return;
+        const [r0, c0] = start, [r1, c1] = cell.dataset.cell.split("-").map(Number), dr = Math.sign(r1-r0), dc = Math.sign(c1-c0);
+        if (r1 !== r0 && c1 !== c0 && Math.abs(r1-r0) !== Math.abs(c1-c0)) return;
+        const length = Math.max(Math.abs(r1-r0), Math.abs(c1-c0)) + 1;
+        selected = Array.from({ length }, (_, i) => `${r0+dr*i}-${c0+dc*i}`); updateSelection();
+    });
+    function finishSelection() {
+        if (!start) return;
+        const word = selected.map(id => cellById(id)?.textContent).join("");
+        const match = placements.find(item => !found.has(item.word) && (item.cells.join("|") === selected.join("|") || [...item.cells].reverse().join("|") === selected.join("|")));
+        if (match || placements.some(item => !found.has(item.word) && item.word === word)) {
+            const picked = match || placements.find(item => !found.has(item.word) && item.word === word);
+            found.add(picked.word); picked.cells.forEach(id => cellById(id)?.classList.add("found"));
+        }
+        selected = []; start = null; updateSelection();
+        if (found.size === wordSearchWords.length) document.getElementById("wordsearch-status").textContent = "¡Felicidades, encontraste todas! ♡";
+    }
+    board.addEventListener("pointerup", finishSelection); board.addEventListener("pointercancel", finishSelection);
+    document.addEventListener("pointerup", finishSelection, { once: false });
+    document.getElementById("wordsearch-help").addEventListener("click", () => {
+        document.getElementById("wordsearch-help-text").textContent = `Te faltan: ${wordSearchWords.filter(word => !found.has(word)).join(", ") || "ninguna"}.`;
+    });
+}
+
+function renderLetter() {
+    modalActivity.innerHTML = `<section class="activity-card letter-card"><label for="letter-placeholder">Carta del día 24</label><textarea id="letter-placeholder" rows="8" placeholder="Escribe aquí la carta de Navidad. Este espacio queda preparado para editarlo."></textarea></section>`;
+}
+
 function openDay(day) {
     const item = calendarDays.find((entry) => entry.day === day);
 
@@ -318,7 +518,10 @@ function openDay(day) {
 
     modalDay.textContent = `DÍA ${String(day).padStart(2, "0")} · DICIEMBRE`;
     modalTitle.textContent = item.title;
-    modalComment.textContent = item.comment;
+    modalComment.textContent = item.comment || "";
+    modalComment.hidden = !item.comment;
+    modalActivity.innerHTML = "";
+    modalActivity.hidden = !item.activity;
 
     modalImages.innerHTML = "";
     modalImages.classList.toggle("single-image", item.images.length === 1);
@@ -342,6 +545,11 @@ function openDay(day) {
         frame.appendChild(image);
         modalImages.appendChild(frame);
     });
+
+    if (item.activity === "quiz") renderQuiz();
+    if (item.activity === "wordle") renderWordle();
+    if (item.activity === "wordsearch") renderWordSearch();
+    if (item.activity === "letter") renderLetter();
 
     modal.classList.add("visible");
     modal.setAttribute("aria-hidden", "false");

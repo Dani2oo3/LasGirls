@@ -401,6 +401,7 @@ footer span {
     gap: 10px;
     margin: 0 auto 22px;
 }
+.modal-images:empty { display: none; margin: 0; }
 
 .polaroid-frame {
     display: flex;
@@ -464,6 +465,52 @@ footer span {
     margin-top: 17px;
 }
 
+/* ACTIVIDADES */
+.modal-activity[hidden],
+.modal-comment[hidden] { display: none; }
+.modal-activity { width: 100%; }
+.activity-card { max-width: 520px; margin: 20px auto 0; padding: 20px; text-align: left; background: #fffdf8; border: 1px solid #e6dfd1; border-radius: 16px; }
+.activity-card p { color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.activity-card input[type="text"], .activity-card textarea { width: 100%; padding: 11px 12px; border: 1px solid #d8d2c4; border-radius: 9px; background: white; color: var(--text); font: inherit; margin-top: 7px; }
+.activity-label, .letter-card > label { display: block; font-weight: 700; }
+.difficulty-picker, .question-field { border: 0; padding: 12px 0; margin: 8px 0; border-bottom: 1px solid #eee8dc; }
+.difficulty-picker legend, .question-field legend { font-weight: 700; margin-bottom: 7px; }
+.difficulty-picker label, .question-field > label { margin-right: 14px; }
+.question-field input[type="text"] { display: block; }
+.question-field.answer-correct { border-radius: 8px; background: #e2f0e2; color: #267343; }
+.question-field.answer-incorrect { border-radius: 8px; background: #f8e2e2; color: #a3303a; }
+.question-field.answer-incorrect input[type="text"] { border-color: #a3303a; background: #fff8f8; box-shadow: 0 0 0 1px #a3303a; }
+.question-field.answer-correct input[type="text"] { border-color: #267343; background: #f8fff8; }
+.answer-feedback { display: block; margin-top: 6px; color: #267343; font-size: .88rem; font-weight: 700; }
+.quiz-option { display: inline-flex; align-items: center; gap: 5px; margin: 4px 14px 4px 0; padding: 5px 9px; border-radius: 8px; }
+.quiz-option.correct-answer { background: #e2f0e2; color: #267343; font-weight: 700; }
+.quiz-option.incorrect-answer { background: #f8e2e2; color: #a3303a; font-weight: 700; }
+.activity-button { display: inline-block; border: 0; border-radius: 24px; padding: 11px 20px; margin-top: 10px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.activity-button:hover { background: var(--red); }
+.activity-button:disabled { opacity: .6; cursor: wait; }
+.activity-button.secondary { background: #e9dfc9; color: var(--green-dark); }
+.activity-status { min-height: 1.4em; margin: 12px 0 0 !important; color: var(--muted); font-weight: 700; }
+.activity-status.success { color: #267343; }
+.activity-status.error { color: #a3303a; }
+.wordle-card { text-align: center; }
+.wordle-board { display: grid; gap: 6px; justify-content: center; margin: 14px auto 20px; }
+.wordle-row { display: grid; grid-template-columns: repeat(8, 36px); gap: 5px; }
+.wordle-tile { width: 36px; height: 39px; display: grid; place-items: center; border: 1px solid #c9c4b8; border-radius: 5px; font-weight: 700; text-transform: uppercase; }
+.wordle-tile.green { background: #5c9b68; color: white; border-color: #5c9b68; }
+.wordle-tile.yellow { background: #d7b84a; color: white; border-color: #d7b84a; }
+.wordle-tile.gray { background: #8c8d88; color: white; border-color: #8c8d88; }
+.wordle-entry { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.wordle-entry input { max-width: 180px; text-align: center; text-transform: lowercase; }
+.wordsearch-card { text-align: center; }
+.wordsearch-grid { display: grid; grid-template-columns: repeat(12, minmax(21px, 1fr)); gap: 3px; max-width: 420px; margin: 14px auto; touch-action: none; user-select: none; }
+.wordsearch-cell { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid #e2dccf; border-radius: 4px; background: white; color: var(--text); font: inherit; font-size: clamp(.72rem, 3.2vw, 1rem); font-weight: 700; text-transform: lowercase; cursor: crosshair; }
+.wordsearch-cell.selected { background: #ead9aa; }
+.wordsearch-cell.found { background: #78a981; color: white; border-color: #78a981; }
+.wordsearch-help { min-height: 1.5em; margin: 8px 0 0 !important; }
+.letter-card { text-align: left; }
+.letter-card textarea { resize: vertical; line-height: 1.7; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
 /* RESPONSIVE: MÓVILES */
 
 @media (max-width: 650px) {
@@ -508,6 +555,11 @@ footer span {
     .modal-images:not(.single-image) .polaroid-frame img {
         height: clamp(150px, 42vw, 240px);
     }
+
+    .activity-card { padding: 15px; }
+    .wordle-row { grid-template-columns: repeat(8, minmax(27px, 34px)); gap: 4px; }
+    .wordle-tile { width: auto; height: 35px; }
+    .wordsearch-grid { gap: 2px; }
 }
 
 @media (max-width: 380px) {
